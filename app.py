@@ -9,7 +9,7 @@ from langchain_community.vectorstores import FAISS
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 EMB = "models/gemini-embedding-001"
 D = "data"; OUT = f"{D}/out"; IDX = f"{D}/idx"
 for p in (OUT, IDX): os.makedirs(p, exist_ok=True)
