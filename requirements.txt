@@ -1,0 +1,15 @@
+streamlit
+google-genai
+langchain-google-genai
+langchain-community
+langchain-core
+langchain-text-splitters
+faiss-cpu
+pymupdf
+python-docx
+beautifulsoup4
+requests
+gTTS
+python-pptx
+Pillow
+moviepy==1.0.3
