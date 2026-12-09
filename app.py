@@ -17,6 +17,7 @@ st.set_page_config("AI Notebook", "📓", layout="wide")
 
 # ---------- DB ----------
 def q(sql, a=()):
+    a = tuple(json.dumps(x) if isinstance(x, (list, dict)) else x for x in a)
     with sqlite3.connect(f"{D}/notebook.db") as c:
         c.row_factory = sqlite3.Row
         r = c.execute(sql, a).fetchall(); c.commit(); return r
@@ -209,6 +210,7 @@ def gen(kind, nb, focus, opt):
         return j.get("title", "Video Overview"), json.dumps(j), p
 
 def save_out(nb, kind, title, data, file):
+    title = " ".join(map(str, title)) if isinstance(title, list) else str(title)
     q("INSERT INTO out(id,nb,kind,title,data,file) VALUES(?,?,?,?,?,?)", (uuid.uuid4().hex[:8], nb, kind, title, data, file))
 
 def dl(label, data, name, mime, key_):
