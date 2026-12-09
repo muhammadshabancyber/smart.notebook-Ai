@@ -98,7 +98,10 @@ def ctx(nb, limit=60000):
 def ask(nb, question, simple):
     hist = "\n".join(f"{m['role']}: {m['content']}" for m in q("SELECT * FROM msg WHERE nb=? ORDER BY id DESC LIMIT 6", (nb,))[::-1])
     path = f"{IDX}/{nb}"
-    if not os.path.exists(path): raise RuntimeError("Add at least one source first.")
+    if not os.path.exists(path):
+        if not q("SELECT 1 FROM src WHERE nb=?", (nb,)):
+            raise RuntimeError("This notebook has no sources. Go to Sources, choose a file and press 'Add files'.")
+        reindex(nb)  # sources exist but index is missing (failed earlier or server restarted): rebuild, real error shows if it fails
     vs = FAISS.load_local(path, GoogleGenerativeAIEmbeddings(model=EMB, google_api_key=key()), allow_dangerous_deserialization=True)
     ctxt = "\n\n".join(f"[{d.metadata['source']}, p.{d.metadata['page']}]\n{d.page_content}" for d in vs.similarity_search(question, k=8))
     style = "Explain in very simple English, short sentences, with an example." if simple else "Be clear and thorough."
