@@ -36,7 +36,10 @@ def key():
     return k
 
 def llm(prompt, temp=0.3):
-    return ChatGoogleGenerativeAI(model=MODEL, google_api_key=key(), temperature=temp).invoke(prompt).content
+    c = ChatGoogleGenerativeAI(model=MODEL, google_api_key=key(), temperature=temp).invoke(prompt).content
+    if isinstance(c, list):  # newer models return [{"type":"text","text":...}] blocks
+        c = "".join(b if isinstance(b, str) else b.get("text", "") for b in c)
+    return c
 
 def jparse(t):
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t.strip())
